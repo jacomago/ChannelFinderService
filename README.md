@@ -150,21 +150,23 @@ the version of the Elasticsearch client. To test against another version, overri
 
 ### Release ChannelFinder Server binaries
 
-Push a `v<major>.<minor>.<patch>` tag from the commit you want to release:
+To test this branch on the `jacomago/ChannelFinderService` fork, enable GitHub Actions on the fork,
+verify `io.github.jacomago` in the Maven Central Portal, and configure the secrets below before pushing a tag.
+After committing the changes and pushing the branch, use a unique prerelease tag from the commit you want to test:
 
 ```bash
-git tag v5.1.2
-git push origin v5.1.2
+git tag v5.1.2-rc.1
+git push origin refs/tags/v5.1.2-rc.1
 ```
 
 The release workflow runs unit tests and strips the leading `v` to set the Maven version. It publishes signed artifacts
-to Maven Central (`org.phoebus:ChannelFinder`), then creates a GitHub Release with the runnable
+to Maven Central (`io.github.jacomago:ChannelFinder`), then creates a GitHub Release with the runnable
 `ChannelFinder-<version>.jar`. Tags with `-alpha`, `-beta`, or `-rc` still publish to Maven Central and are marked as
 prereleases on GitHub. Docker image publishing runs independently for the same release tags.
 
 Before pushing a release tag, configure these GitHub Actions secrets:
 
-- `SONATYPE_USERNAME` and `SONATYPE_PASSWORD`: Central Portal user token credentials authorized to publish `org.phoebus`.
+- `SONATYPE_USERNAME` and `SONATYPE_PASSWORD`: Central Portal user token credentials authorized to publish `io.github.jacomago`.
 - `GPG_PRIVATE_KEY`: Base64-encoded GPG private key for signing. The corresponding public key must be published to a keyserver supported by Maven Central.
 - `GPG_PASSPHRASE`: Passphrase for the signing key, if it has one.
 

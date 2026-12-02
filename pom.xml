@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <artifactId>ChannelFinder</artifactId>
-    <groupId>org.phoebus</groupId>
+    <groupId>io.github.jacomago</groupId>
     <version>5.1.2-SNAPSHOT</version>
     <name>ChannelFinder Service</name>
 
@@ -19,9 +19,9 @@
     </licenses>
 
     <scm>
-        <url>https://github.com/ChannelFinder/ChannelFinderService</url>
-        <connection>scm:git:https://github.com/ChannelFinder/ChannelFinderService</connection>
-        <developerConnection>scm:git:https://github.com/ChannelFinder/ChannelFinderService</developerConnection>
+        <url>https://github.com/jacomago/ChannelFinderService</url>
+        <connection>scm:git:https://github.com/jacomago/ChannelFinderService</connection>
+        <developerConnection>scm:git:https://github.com/jacomago/ChannelFinderService</developerConnection>
         <tag>HEAD</tag>
     </scm>
 
